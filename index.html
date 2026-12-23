@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You - Always</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- WhatsApp / Social Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-site.vercel.app/" />
+  <meta property="og:title" content="For You — Always" />
+  <meta
+    property="og:description"
+    content="I wrote this from scratch, only for you. Take your time."
+  />
+  <meta property="og:image" content="https://your-site.vercel.app/assets/preview.jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="For You — Always" />
+  <meta
+    name="twitter:description"
+    content="I wrote this from scratch, only for you. Take your time."
+  />
+  <meta name="twitter:image" content="https://your-site.vercel.app/assets/preview.jpeg" />
+</head>
+<body>
+  <!-- Entry Overlay (Unlocks Audio + Syncs ASCII Reveal) -->
+  <div id="entry-overlay" class="entry-overlay">
+    <div class="entry-content">
+      <p class="eyebrow">For You</p>
+      <h2>I made something for you.</h2>
+      <p class="entry-sub">Turn your volume up a little.</p>
+      <button id="enter-btn" class="primary-btn" type="button">Tap to Open ♥</button>
+    </div>
+  </div>
+
+  <!-- Soft floating ambient glow & particles -->
+  <div class="ambient-glow"></div>
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Floating Music Button -->
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Toggle music">
+    <span class="music-dot"></span>
+    <span id="music-label">Play Music</span>
+  </button>
+  <audio id="bg-music" src="assets/song.mp3" loop></audio>
+
+  <!-- SECTION 1: ASCII EYES HERO -->
+  <header class="hero">
+    <p class="eyebrow fade-in">I wrote this from scratch, only for you</p>
+
+    <div class="ascii-frame">
+      <canvas id="ascii-canvas"></canvas>
+      <!-- Hidden media source used by the ASCII engine -->
+      <video
+        id="eyes-video"
+        src="assets/eyes.mp4"
+        muted
+        loop
+        playsinline
+        crossorigin="anonymous"
+        hidden
+      ></video>
+      <img
+        id="eyes-image"
+        src="assets/eyes.jpg"
+        alt="Your eyes"
+        crossorigin="anonymous"
+        hidden
+      />
+    </div>
+
+    <h1 class="hero-quote fade-in-delay">
+      “Even in lines of code, all I ever see is you.”
+    </h1>
+
+    <div class="hero-actions fade-in-delay">
+      <button id="replay-ascii" class="ghost-btn" type="button">Replay Reveal</button>
+      <button id="read-heart-btn" class="primary-btn" type="button">Read My Heart ↓</button>
+    </div>
+  </header>
+
+  <!-- SECTION 2+: HIDDEN UNTIL "READ MY HEART" IS CLICKED -->
+  <main id="main-content" class="locked">
+    <!-- APOLOGY LETTER -->
+    <section id="letter" class="section reveal">
+      <div class="glass-card letter-card">
+        <span class="card-tag">I'm Truly Sorry</span>
+        <h2>You deserved better from me.</h2>
+
+        <div class="letter-body">
+          <p>My Love,</p>
+          <p>
+            I know I hurt you, and I am not here to make excuses or ask you to
+            brush it aside. What I did was wrong, and seeing you upset because
+            of me is the heaviest feeling in my heart.
+          </p>
+          <p>
+            You are not just someone I love — you are my peace, my favorite
+            person, and my forever. I hate that I was the reason behind your
+            anger and pain when my only job is to protect your smile.
+          </p>
+          <p>
+            Take all the time and space you need. I will wait for you for as
+            long as it takes. One day, one month, or a lifetime —
+            <strong>I am not giving up on you, and I am never giving up on us.</strong>
+          </p>
+          <p class="signature">
+            Always yours,<br />
+            <span>- Forever Yours</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROMISES -->
+    <section id="promises" class="section reveal">
+      <div class="section-header">
+        <span class="card-tag">Not Just Words</span>
+        <h2>My Promises to You</h2>
+        <p class="subtitle">Tap each card to open it</p>
+      </div>
+
+      <div class="promises-grid">
+        <button class="promise-card" type="button">
+          <span class="promise-num">01</span>
+          <h3>Listen First</h3>
+          <p class="promise-text">
+            I will listen to understand your heart, never to defend my ego.
+          </p>
+          <span class="tap-hint">Tap to reveal</span>
+        </button>
+
+        <button class="promise-card" type="button">
+          <span class="promise-num">02</span>
+          <h3>Protect Your Peace</h3>
+          <p class="promise-text">
+            I will be gentler with my words, more patient with my actions, and
+            always careful with your heart.
+          </p>
+          <span class="tap-hint">Tap to reveal</span>
+        </button>
+
+        <button class="promise-card" type="button">
+          <span class="promise-num">03</span>
+          <h3>Never Walk Away</h3>
+          <p class="promise-text">
+            Even on our hardest days, I choose you. I will fix what I broke,
+            not run from it.
+          </p>
+          <span class="tap-hint">Tap to reveal</span>
+        </button>
+
+        <button class="promise-card" type="button">
+          <span class="promise-num">04</span>
+          <h3>Wait Forever</h3>
+          <p class="promise-text">
+            No rush, no pressure. My heart is yours today, tomorrow, and for
+            every single day after.
+          </p>
+          <span class="tap-hint">Tap to reveal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LIVE COUNTER: EVERY SECOND WITH YOU -->
+    <section id="counter" class="section reveal">
+      <div class="glass-card counter-card">
+        <span class="card-tag">Every Second Matters</span>
+        <h2>Time Since You Changed My World</h2>
+
+        <div class="counter-grid" aria-live="off">
+          <div class="counter-box">
+            <span id="c-days" class="counter-num">0</span>
+            <span class="counter-label">Days</span>
+          </div>
+          <div class="counter-box">
+            <span id="c-hours" class="counter-num">00</span>
+            <span class="counter-label">Hours</span>
+          </div>
+          <div class="counter-box">
+            <span id="c-mins" class="counter-num">00</span>
+            <span class="counter-label">Minutes</span>
+          </div>
+          <div class="counter-box">
+            <span id="c-secs" class="counter-num">00</span>
+            <span class="counter-label">Seconds</span>
+          </div>
+        </div>
+
+        <p class="counter-caption">
+          And I’m willing to wait twice as long just to make this right.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRESS-AND-HOLD: HOLD MY HAND -->
+    <section id="hold-hand" class="section reveal">
+      <div class="glass-card hold-card">
+        <span class="card-tag">One Last Thing</span>
+        <h2>Hold My Hand for 3 Seconds</h2>
+        <p class="hold-sub">
+          Press and hold the circle below until it fills completely.
+        </p>
+
+        <div class="hold-wrap">
+          <button
+            id="hold-btn"
+            class="hold-btn"
+            type="button"
+            aria-label="Press and hold for 3 seconds"
+          >
+            <svg class="hold-ring" viewBox="0 0 140 140">
+              <circle class="ring-track" cx="70" cy="70" r="62" />
+              <circle id="ring-progress" class="ring-fill" cx="70" cy="70" r="62" />
+            </svg>
+            <span class="hold-core">
+              <span class="hold-heart">♥</span>
+              <span id="hold-label" class="hold-text">Hold</span>
+            </span>
+          </button>
+        </div>
+
+        <div id="secret-vow" class="secret-vow" aria-live="polite">
+          <p class="vow-quote">
+            “No matter how many storms come between us, my hand will always be
+            reaching for yours. You are my forever - not just when it’s easy,
+            especially when it’s hard.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPECTFUL CLOSING -->
+    <section id="closing" class="section reveal">
+      <div class="glass-card closing-card">
+        <div class="heartbeat" aria-hidden="true">♥</div>
+        <h2>Whenever You're Ready</h2>
+        <p class="closing-sub">
+          You don't have to forgive me right this second. Just know I'm right
+          here.
+        </p>
+
+        <div class="closing-buttons">
+          <button id="btn-time" class="ghost-btn" type="button">
+            I'm still mad, give me time
+          </button>
+          <button id="btn-talk" class="primary-btn" type="button">
+            I'm ready to talk
+          </button>
+        </div>
+
+        <p id="response-msg" class="response-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="locked">
+    <p>Made with every beat of my heart • Forever &amp; Always</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
